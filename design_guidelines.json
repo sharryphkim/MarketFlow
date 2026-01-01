@@ -1,0 +1,154 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "MarketFlow",
+      "tone": "Swiss Precision meets Fresh Market",
+      "principles": [
+        "Fusion: Supermarket Freshness x Fintech Precision",
+        "Clarity: High contrast for rapid scanning",
+        "Tactile: Paper-like surfaces, crisp borders",
+        "Speed: Zero-latency visual feedback"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "IBM Plex Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-medium",
+        "body": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Carbon Black",
+          "value": "#18181B",
+          "usage": "Text, Borders, Primary Actions"
+        },
+        "background": {
+          "name": "Paper White",
+          "value": "#FFFFFF",
+          "secondary": "#F4F4F5"
+        },
+        "accent_success": {
+          "name": "Fresh Green",
+          "value": "#16A34A",
+          "usage": "Add to Cart, Complete Sale, Positive Trends"
+        },
+        "accent_warning": {
+          "name": "Alert Orange",
+          "value": "#EA580C",
+          "usage": "Low Stock, Delete Item, Critical Alerts"
+        },
+        "neutral": {
+          "name": "Stone Grey",
+          "value": "#71717A",
+          "usage": "Secondary Text, Inactive States"
+        }
+      },
+      "theme_strategy": "Hybrid",
+      "rules": [
+        "POS Interface: Light Mode (High Contrast) for readability under store lights",
+        "Dashboard Sidebar: Dark Mode (Zinc 900) for visual anchoring",
+        "No gradients on buttons - use solid, flat colors",
+        "Borders: 1px solid #E4E4E7 (Zinc 200) for all cards"
+      ]
+    },
+    "layout": {
+      "spacing": "Generous - use p-6 or p-8 for containers",
+      "grid_system": {
+        "pos_layout": "Split Screen: 60% Product Grid (Left) / 40% Transaction Ticket (Right)",
+        "dashboard_layout": "Bento Grid: Mix of 1x1, 2x1, and 2x2 cards"
+      },
+      "radius": "rounded-md (6px) - Sharp but friendly"
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-6 rounded-md font-medium transition-transform active:scale-95",
+        "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-12 px-6 rounded-md font-medium",
+        "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive/90 h-12 px-6 rounded-md"
+      },
+      "cards": {
+        "style": "bg-card text-card-foreground border border-border shadow-sm hover:shadow-md transition-shadow duration-200",
+        "product_card": "flex flex-col p-4 gap-3 hover:border-primary/50 cursor-pointer group relative overflow-hidden"
+      },
+      "inputs": {
+        "style": "h-12 bg-background border-input focus:ring-2 focus:ring-primary/20 transition-all"
+      }
+    },
+    "visual_assets": {
+      "images": {
+        "products": [
+          {
+            "url": "https://images.unsplash.com/photo-1609952578538-3d454550301d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMGZydWl0cyUyMHZlZ2V0YWJsZXMlMjBzdXBlcm1hcmtldHxlbnwwfHx8fDE3NjcyMjkyODF8MA&ixlib=rb-4.1.0&q=85",
+            "alt": "Fresh Green Chilies",
+            "category": "Vegetables"
+          },
+          {
+            "url": "https://images.unsplash.com/photo-1725208961246-8eaaf2087a92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwyfHxmcmVzaCUyMGZydWl0cyUyMHZlZ2V0YWJsZXMlMjBzdXBlcm1hcmtldHxlbnwwfHx8fDE3NjcyMjkyODF8MA&ixlib=rb-4.1.0&q=85",
+            "alt": "Heirloom Tomatoes",
+            "category": "Vegetables"
+          },
+          {
+            "url": "https://images.unsplash.com/photo-1605447813584-26aeb3f8e6ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxmcmVzaCUyMGZydWl0cyUyMHZlZ2V0YWJsZXMlMjBzdXBlcm1hcmtldHxlbnwwfHx8fDE3NjcyMjkyODF8MA&ixlib=rb-4.1.0&q=85",
+            "alt": "Yellow and Green Fruits",
+            "category": "Fruits"
+          },
+          {
+            "url": "https://images.unsplash.com/photo-1755712691769-f013764f2d70?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxmcmVzaCUyMGZydWl0cyUyMHZlZ2V0YWJsZXMlMjBzdXBlcm1hcmtldHxlbnwwfHx8fDE3NjcyMjkyODF8MA&ixlib=rb-4.1.0&q=85",
+            "alt": "Tropical Fruits Assortment",
+            "category": "Fruits"
+          }
+        ],
+        "avatars": [
+          {
+            "url": "https://images.pexels.com/photos/3801426/pexels-photo-3801426.jpeg",
+            "alt": "Cashier Profile",
+            "role": "Staff"
+          },
+          {
+            "url": "https://images.pexels.com/photos/8261813/pexels-photo-8261813.jpeg",
+            "alt": "Manager Profile",
+            "role": "Admin"
+          }
+        ]
+      },
+      "icons": {
+        "library": "lucide-react",
+        "style": "stroke-width: 1.5px; size: 20px"
+      }
+    },
+    "motion": {
+      "transitions": "transition-all duration-200 ease-out",
+      "hover_effects": "hover:-translate-y-1 hover:shadow-lg",
+      "micro_interactions": "Active states on buttons (scale-95), smooth color transitions on inputs"
+    }
+  },
+  "implementation_guide": {
+    "tech_stack": {
+      "framework": "React",
+      "styling": "Tailwind CSS",
+      "components": "Shadcn UI"
+    },
+    "file_structure_rules": [
+      "Components MUST be named exports",
+      "Pages MUST be default exports",
+      "Use 'lucide-react' for all icons",
+      "Use 'sonner' for toast notifications"
+    ],
+    "universal_rules": [
+      "Do NOT use gradients for backgrounds - stick to solid colors or subtle noise",
+      "Ensure all interactive elements have data-testid attributes",
+      "Use 'Outfit' font for all headings",
+      "Use 'IBM Plex Sans' for all body text",
+      "POS Interface must be touch-friendly (large hit areas)",
+      "Dashboard charts should use Recharts with the defined color palette"
+    ]
+  }
+}
