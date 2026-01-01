@@ -15,6 +15,7 @@ import {
   Printer,
   Plus,
   Minus,
+  ShoppingCart,
 } from "lucide-react";
 import { useReactToPrint } from "react-to-print";
 
