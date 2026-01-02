@@ -48,14 +48,14 @@ export const Layout = () => {
         ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         w-64 bg-zinc-900 text-white flex flex-col
       `}>
-        <div className="p-6 border-b border-zinc-700">
+        <div className="p-6 border-b border-zinc-700 mt-16 md:mt-0">
           <h1 className="text-2xl font-bold" data-testid="app-title">
             MarketFlow
           </h1>
           <p className="text-sm text-zinc-400 mt-1">Supermarket POS</p>
         </div>
 
-        <nav className="flex-1 p-4" data-testid="sidebar-nav">
+        <nav className="flex-1 p-4 overflow-y-auto" data-testid="sidebar-nav">
           <ul className="space-y-2">
             {navItems.map((item) => {
               if (!item.roles.includes(user?.role)) return null;
@@ -63,6 +63,7 @@ export const Layout = () => {
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
+                    onClick={closeMobileMenu}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 ${
                         isActive
