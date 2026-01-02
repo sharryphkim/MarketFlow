@@ -74,54 +74,56 @@ export default function Reports() {
   const totalTax = transactions.reduce((sum, t) => sum + t.tax, 0);
 
   return (
-    <div className="p-6" data-testid="reports-page">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold mb-2">Sales Reports</h1>
-        <p className="text-muted-foreground">View and export detailed sales reports</p>
+    <div className="p-4 md:p-6" data-testid="reports-page">
+      <div className="mb-4 md:mb-6">
+        <h1 className="text-2xl md:text-3xl font-bold mb-2">Sales Reports</h1>
+        <p className="text-sm md:text-base text-muted-foreground">View and export detailed sales reports</p>
       </div>
 
       {/* Date Range Filter */}
-      <Card className="mb-6">
+      <Card className="mb-4 md:mb-6">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Calendar className="w-5 h-5" />
+          <CardTitle className="flex items-center gap-2 text-base md:text-lg">
+            <Calendar className="w-4 h-4 md:w-5 md:h-5" />
             Date Range
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex gap-4 items-end">
+          <div className="flex flex-col md:flex-row gap-3 md:gap-4">
             <div className="flex-1">
-              <Label htmlFor="start-date">Start Date</Label>
+              <Label htmlFor="start-date" className="text-sm">Start Date</Label>
               <input
                 id="start-date"
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="flex h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="flex h-10 md:h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 data-testid="start-date-input"
               />
             </div>
             <div className="flex-1">
-              <Label htmlFor="end-date">End Date</Label>
+              <Label htmlFor="end-date" className="text-sm">End Date</Label>
               <input
                 id="end-date"
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="flex h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                className="flex h-10 md:h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 data-testid="end-date-input"
               />
             </div>
-            <Button onClick={exportToCSV} data-testid="export-button">
-              <Download className="w-4 h-4 mr-2" />
-              Export CSV
-            </Button>
+            <div className="md:self-end">
+              <Button onClick={exportToCSV} className="w-full md:w-auto h-10 md:h-12" data-testid="export-button">
+                <Download className="w-4 h-4 mr-2" />
+                Export CSV
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-4 md:mb-6">
         <Card data-testid="summary-transactions">
           <CardHeader>
             <CardTitle className="text-sm">Total Transactions</CardTitle>
