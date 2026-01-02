@@ -2,18 +2,19 @@
   min-height: 100vh;
 }
 
-.pos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
-}
-
 .transaction-item {
   transition: all 0.2s ease-out;
 }
 
 .transaction-item:hover {
   background-color: rgb(244 244 245);
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .pos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media print {
