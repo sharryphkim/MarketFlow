@@ -247,53 +247,53 @@ export default function POS() {
         <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Current Sale</h2>
 
         {/* Cart Items */}
-        <div className="flex-1 overflow-auto mb-6 space-y-2" data-testid="cart-items">
+        <div className="flex-1 overflow-auto mb-4 md:mb-6 space-y-2" data-testid="cart-items">
           {cart.length === 0 ? (
-            <div className="text-center text-muted-foreground py-12">
-              <ShoppingCart className="w-12 h-12 mx-auto mb-3 opacity-50" />
+            <div className="text-center text-muted-foreground py-8 md:py-12">
+              <ShoppingCart className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-3 opacity-50" />
               <p>No items in cart</p>
             </div>
           ) : (
             cart.map((item) => (
               <div
                 key={item.id}
-                className="transaction-item flex items-center gap-3 p-3 rounded-md border border-border"
+                className="transaction-item flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-md border border-border"
                 data-testid={`cart-item-${item.sku}`}
               >
-                <div className="flex-1">
-                  <p className="font-medium text-sm">{item.name}</p>
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-xs md:text-sm truncate">{item.name}</p>
                   <p className="text-xs text-muted-foreground">${item.price.toFixed(2)} each</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 md:gap-2">
                   <Button
                     size="icon"
                     variant="outline"
-                    className="h-8 w-8"
+                    className="h-7 w-7 md:h-8 md:w-8"
                     onClick={() => updateQuantity(item.id, -1)}
                     data-testid={`decrease-${item.sku}`}
                   >
                     <Minus className="w-3 h-3" />
                   </Button>
-                  <span className="w-8 text-center font-medium" data-testid={`quantity-${item.sku}`}>
+                  <span className="w-6 md:w-8 text-center font-medium text-sm" data-testid={`quantity-${item.sku}`}>
                     {item.quantity}
                   </span>
                   <Button
                     size="icon"
                     variant="outline"
-                    className="h-8 w-8"
+                    className="h-7 w-7 md:h-8 md:w-8"
                     onClick={() => updateQuantity(item.id, 1)}
                     data-testid={`increase-${item.sku}`}
                   >
                     <Plus className="w-3 h-3" />
                   </Button>
                 </div>
-                <div className="w-20 text-right font-semibold">
+                <div className="w-16 md:w-20 text-right font-semibold text-sm">
                   ${(item.price * item.quantity).toFixed(2)}
                 </div>
                 <Button
                   size="icon"
                   variant="ghost"
-                  className="h-8 w-8 text-destructive"
+                  className="h-7 w-7 md:h-8 md:w-8 text-destructive"
                   onClick={() => removeFromCart(item.id)}
                   data-testid={`remove-${item.sku}`}
                 >
@@ -305,7 +305,7 @@ export default function POS() {
         </div>
 
         {/* Discount */}
-        <div className="mb-4">
+        <div className="mb-3 md:mb-4">
           <label className="text-sm font-medium mb-2 flex items-center gap-2">
             <Percent className="w-4 h-4" />
             Discount (%)
@@ -316,19 +316,19 @@ export default function POS() {
             max="100"
             value={discount}
             onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
-            className="h-12"
+            className="h-10 md:h-12"
             data-testid="discount-input"
           />
         </div>
 
         {/* Payment Method */}
-        <div className="mb-4">
+        <div className="mb-3 md:mb-4">
           <label className="text-sm font-medium mb-2 block">Payment Method</label>
           <div className="grid grid-cols-2 gap-2">
             <Button
               variant={paymentMethod === "cash" ? "default" : "outline"}
               onClick={() => setPaymentMethod("cash")}
-              className="h-12"
+              className="h-10 md:h-12"
               data-testid="payment-cash-button"
             >
               <Banknote className="w-4 h-4 mr-2" />
@@ -337,7 +337,7 @@ export default function POS() {
             <Button
               variant={paymentMethod === "card" ? "default" : "outline"}
               onClick={() => setPaymentMethod("card")}
-              className="h-12"
+              className="h-10 md:h-12"
               data-testid="payment-card-button"
             >
               <CreditCard className="w-4 h-4 mr-2" />
@@ -347,7 +347,7 @@ export default function POS() {
         </div>
 
         {/* Summary */}
-        <div className="space-y-2 mb-4 pb-4 border-t pt-4">
+        <div className="space-y-2 mb-3 md:mb-4 pb-3 md:pb-4 border-t pt-3 md:pt-4">
           <div className="flex justify-between text-sm">
             <span>Subtotal:</span>
             <span data-testid="subtotal">${subtotal.toFixed(2)}</span>
@@ -360,7 +360,7 @@ export default function POS() {
             <span>Tax (10%):</span>
             <span data-testid="tax">${tax.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-2xl font-bold pt-2 border-t">
+          <div className="flex justify-between text-xl md:text-2xl font-bold pt-2 border-t">
             <span>Total:</span>
             <span data-testid="total">${total.toFixed(2)}</span>
           </div>
@@ -369,11 +369,11 @@ export default function POS() {
         {/* Checkout Button */}
         <Button
           onClick={handleCheckout}
-          className="w-full h-14 text-lg bg-accent hover:bg-accent/90"
+          className="w-full h-12 md:h-14 text-base md:text-lg bg-accent hover:bg-accent/90"
           disabled={cart.length === 0}
           data-testid="checkout-button"
         >
-          <Printer className="w-5 h-5 mr-2" />
+          <Printer className="w-4 h-4 md:w-5 md:h-5 mr-2" />
           Complete Sale
         </Button>
       </div>
