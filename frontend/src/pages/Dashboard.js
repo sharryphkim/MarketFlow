@@ -37,24 +37,24 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="p-6" data-testid="dashboard-page">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
-        <p className="text-muted-foreground">Overview of your supermarket performance</p>
+    <div className="p-4 md:p-6" data-testid="dashboard-page">
+      <div className="mb-4 md:mb-6">
+        <h1 className="text-2xl md:text-3xl font-bold mb-2">Dashboard</h1>
+        <p className="text-sm md:text-base text-muted-foreground">Overview of your supermarket performance</p>
       </div>
 
       {/* Period Selector */}
-      <Tabs value={period} onValueChange={setPeriod} className="mb-6">
-        <TabsList>
-          <TabsTrigger value="today" data-testid="period-today">Today</TabsTrigger>
-          <TabsTrigger value="week" data-testid="period-week">This Week</TabsTrigger>
-          <TabsTrigger value="month" data-testid="period-month">This Month</TabsTrigger>
+      <Tabs value={period} onValueChange={setPeriod} className="mb-4 md:mb-6">
+        <TabsList className="grid w-full grid-cols-3 max-w-md">
+          <TabsTrigger value="today" data-testid="period-today" className="text-xs md:text-sm">Today</TabsTrigger>
+          <TabsTrigger value="week" data-testid="period-week" className="text-xs md:text-sm">This Week</TabsTrigger>
+          <TabsTrigger value="month" data-testid="period-month" className="text-xs md:text-sm">This Month</TabsTrigger>
         </TabsList>
       </Tabs>
 
       {/* Stats Cards */}
       {salesSummary && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-8">
           <Card data-testid="card-revenue">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
