@@ -56,12 +56,12 @@ export default function Dashboard() {
       {salesSummary && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-8">
           <Card data-testid="card-revenue">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-              <DollarSign className="w-5 h-5 text-accent" />
+            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+              <CardTitle className="text-xs md:text-sm font-medium">Total Revenue</CardTitle>
+              <DollarSign className="w-4 h-4 md:w-5 md:h-5 text-accent" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold" data-testid="total-revenue">
+              <div className="text-xl md:text-3xl font-bold" data-testid="total-revenue">
                 ${salesSummary.total_sales.toFixed(2)}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -71,12 +71,12 @@ export default function Dashboard() {
           </Card>
 
           <Card data-testid="card-transactions">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Transactions</CardTitle>
-              <ShoppingBag className="w-5 h-5 text-blue-500" />
+            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+              <CardTitle className="text-xs md:text-sm font-medium">Transactions</CardTitle>
+              <ShoppingBag className="w-4 h-4 md:w-5 md:h-5 text-blue-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold" data-testid="total-transactions">
+              <div className="text-xl md:text-3xl font-bold" data-testid="total-transactions">
                 {salesSummary.total_transactions}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -86,12 +86,12 @@ export default function Dashboard() {
           </Card>
 
           <Card data-testid="card-items">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Items Sold</CardTitle>
-              <Package className="w-5 h-5 text-purple-500" />
+            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+              <CardTitle className="text-xs md:text-sm font-medium">Items Sold</CardTitle>
+              <Package className="w-4 h-4 md:w-5 md:h-5 text-purple-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold" data-testid="total-items">
+              <div className="text-xl md:text-3xl font-bold" data-testid="total-items">
                 {salesSummary.total_items}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -101,12 +101,12 @@ export default function Dashboard() {
           </Card>
 
           <Card data-testid="card-profit">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Profit</CardTitle>
-              <TrendingUp className="w-5 h-5 text-green-500" />
+            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+              <CardTitle className="text-xs md:text-sm font-medium">Profit</CardTitle>
+              <TrendingUp className="w-4 h-4 md:w-5 md:h-5 text-green-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold" data-testid="total-profit">
+              <div className="text-xl md:text-3xl font-bold" data-testid="total-profit">
                 ${salesSummary.total_profit.toFixed(2)}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -117,20 +117,20 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
         {/* Sales Trend Chart */}
         <Card data-testid="card-sales-trend">
           <CardHeader>
-            <CardTitle>Sales Trend (Last 7 Days)</CardTitle>
+            <CardTitle className="text-base md:text-lg">Sales Trend (Last 7 Days)</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={250}>
               <LineChart data={salesTrend}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" />
-                <YAxis />
+                <XAxis dataKey="date" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Legend />
+                <Legend wrapperStyle={{ fontSize: '12px' }} />
                 <Line type="monotone" dataKey="sales" stroke="#16A34A" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
@@ -140,14 +140,14 @@ export default function Dashboard() {
         {/* Best Sellers */}
         <Card data-testid="card-best-sellers">
           <CardHeader>
-            <CardTitle>Top 5 Best Sellers</CardTitle>
+            <CardTitle className="text-base md:text-lg">Top 5 Best Sellers</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={250}>
               <BarChart data={bestSellers}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="product_name" angle={-45} textAnchor="end" height={100} />
-                <YAxis />
+                <XAxis dataKey="product_name" angle={-45} textAnchor="end" height={100} tick={{ fontSize: 10 }} />
+                <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
                 <Bar dataKey="quantity_sold" fill="#18181B" />
               </BarChart>
