@@ -107,11 +107,11 @@ export default function Products() {
   };
 
   return (
-    <div className="p-6" data-testid="products-page">
-      <div className="flex justify-between items-center mb-6">
+    <div className="p-4 md:p-6" data-testid="products-page">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4 md:mb-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Product Management</h1>
-          <p className="text-muted-foreground">Manage your supermarket inventory</p>
+          <h1 className="text-2xl md:text-3xl font-bold mb-2">Product Management</h1>
+          <p className="text-sm md:text-base text-muted-foreground">Manage your supermarket inventory</p>
         </div>
         <Dialog open={open} onOpenChange={handleOpenChange}>
           <DialogTrigger asChild>
