@@ -1,6 +1,7 @@
 import { Outlet, NavLink } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import {
   ShoppingCart,
   LayoutDashboard,
@@ -8,10 +9,13 @@ import {
   FileText,
   LogOut,
   User,
+  Menu,
+  X,
 } from "lucide-react";
 
 export const Layout = () => {
   const { user, logout } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { to: "/pos", icon: ShoppingCart, label: "POS", roles: ["cashier", "admin"] },
@@ -20,10 +24,30 @@ export const Layout = () => {
     { to: "/reports", icon: FileText, label: "Reports", roles: ["admin"] },
   ];
 
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <div className="flex h-screen bg-zinc-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-zinc-900 text-white flex flex-col">
+      {/* Mobile Header */}
+      <div className="md:hidden fixed top-0 left-0 right-0 bg-zinc-900 text-white p-4 flex items-center justify-between z-50">
+        <h1 className="text-xl font-bold">MarketFlow</h1>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="text-white"
+          data-testid="mobile-menu-toggle"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </Button>
+      </div>
+
+      {/* Sidebar - Desktop & Mobile Overlay */}
+      <div className={`
+        fixed md:static inset-0 z-40 transform transition-transform duration-300 ease-in-out
+        ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+        w-64 bg-zinc-900 text-white flex flex-col
+      `}>
         <div className="p-6 border-b border-zinc-700">
           <h1 className="text-2xl font-bold" data-testid="app-title">
             MarketFlow
