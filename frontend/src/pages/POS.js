@@ -156,16 +156,16 @@ export default function POS() {
   );
 
   return (
-    <div className="h-screen flex" data-testid="pos-page">
-      {/* Products Section - 60% */}
-      <div className="flex-[0.6] p-6 overflow-auto">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold mb-2">Point of Sale</h1>
-          <p className="text-muted-foreground">Select products to add to cart</p>
+    <div className="min-h-screen flex flex-col md:flex-row" data-testid="pos-page">
+      {/* Products Section - Full width on mobile, 60% on desktop */}
+      <div className="flex-1 md:flex-[0.6] p-4 md:p-6 overflow-auto">
+        <div className="mb-4 md:mb-6">
+          <h1 className="text-2xl md:text-3xl font-bold mb-2">Point of Sale</h1>
+          <p className="text-sm md:text-base text-muted-foreground">Select products to add to cart</p>
         </div>
 
         {/* Search & Barcode */}
-        <div className="flex gap-4 mb-6">
+        <div className="flex flex-col md:flex-row gap-3 md:gap-4 mb-4 md:mb-6">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
@@ -182,7 +182,7 @@ export default function POS() {
               value={barcodeInput}
               onChange={(e) => setBarcodeInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleBarcodeSearch()}
-              className="h-12 w-48"
+              className="h-12 flex-1 md:w-48"
               data-testid="barcode-input"
             />
             <Button onClick={handleBarcodeSearch} className="h-12" data-testid="barcode-scan-button">
@@ -192,15 +192,15 @@ export default function POS() {
         </div>
 
         {/* Product Grid */}
-        <div className="pos-grid">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {filteredProducts.map((product) => (
             <Card
               key={product.id}
-              className="p-4 cursor-pointer hover:shadow-md transition-shadow border border-border hover:border-primary/50 active:scale-95 transition-transform"
+              className="p-3 md:p-4 cursor-pointer hover:shadow-md transition-shadow border border-border hover:border-primary/50 active:scale-95 transition-transform"
               onClick={() => addToCart(product)}
               data-testid={`product-card-${product.sku}`}
             >
-              <div className="aspect-square bg-zinc-100 rounded-md mb-3 overflow-hidden">
+              <div className="aspect-square bg-zinc-100 rounded-md mb-2 md:mb-3 overflow-hidden">
                 {product.image ? (
                   <img
                     src={product.image}
@@ -213,10 +213,10 @@ export default function POS() {
                   </div>
                 )}
               </div>
-              <h3 className="font-semibold text-sm mb-1 line-clamp-2">{product.name}</h3>
+              <h3 className="font-semibold text-xs md:text-sm mb-1 line-clamp-2">{product.name}</h3>
               <p className="text-xs text-muted-foreground mb-2">{product.category}</p>
               <div className="flex justify-between items-center">
-                <span className="text-lg font-bold">${product.price.toFixed(2)}</span>
+                <span className="text-base md:text-lg font-bold">${product.price.toFixed(2)}</span>
                 <span
                   className={`text-xs px-2 py-1 rounded ${
                     product.stock > product.low_stock_threshold
@@ -224,17 +224,27 @@ export default function POS() {
                       : "bg-orange-100 text-orange-700"
                   }`}
                 >
-                  {product.stock} left
+                  {product.stock}
                 </span>
               </div>
             </Card>
           ))}
         </div>
+
+        {/* Mobile Cart Summary Button */}
+        <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t p-4 shadow-lg z-20">
+          <Button
+            onClick={() => document.getElementById('mobile-cart')?.scrollIntoView({ behavior: 'smooth' })}
+            className="w-full h-14 text-lg bg-accent hover:bg-accent/90"
+          >
+            View Cart ({cart.length} items) - ${total.toFixed(2)}
+          </Button>
+        </div>
       </div>
 
-      {/* Cart Section - 40% */}
-      <div className="flex-[0.4] bg-white border-l border-border p-6 flex flex-col">
-        <h2 className="text-2xl font-bold mb-6">Current Sale</h2>
+      {/* Cart Section - Full width on mobile (below products), 40% on desktop */}
+      <div id="mobile-cart" className="w-full md:w-auto md:flex-[0.4] bg-white border-t md:border-l border-border p-4 md:p-6 flex flex-col pb-24 md:pb-6">
+        <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Current Sale</h2>
 
         {/* Cart Items */}
         <div className="flex-1 overflow-auto mb-6 space-y-2" data-testid="cart-items">
