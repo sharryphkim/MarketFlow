@@ -125,35 +125,35 @@ export default function Reports() {
       {/* Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-4 md:mb-6">
         <Card data-testid="summary-transactions">
-          <CardHeader>
-            <CardTitle className="text-sm">Total Transactions</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs md:text-sm">Total Transactions</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold">{transactions.length}</p>
+            <p className="text-xl md:text-3xl font-bold">{transactions.length}</p>
           </CardContent>
         </Card>
         <Card data-testid="summary-revenue">
-          <CardHeader>
-            <CardTitle className="text-sm">Total Revenue</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs md:text-sm">Total Revenue</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold">${totalRevenue.toFixed(2)}</p>
+            <p className="text-xl md:text-3xl font-bold">${totalRevenue.toFixed(2)}</p>
           </CardContent>
         </Card>
         <Card data-testid="summary-discount">
-          <CardHeader>
-            <CardTitle className="text-sm">Total Discount</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs md:text-sm">Total Discount</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold text-destructive">-${totalDiscount.toFixed(2)}</p>
+            <p className="text-xl md:text-3xl font-bold text-destructive">-${totalDiscount.toFixed(2)}</p>
           </CardContent>
         </Card>
         <Card data-testid="summary-tax">
-          <CardHeader>
-            <CardTitle className="text-sm">Total Tax</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs md:text-sm">Total Tax</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold">${totalTax.toFixed(2)}</p>
+            <p className="text-xl md:text-3xl font-bold">${totalTax.toFixed(2)}</p>
           </CardContent>
         </Card>
       </div>
@@ -161,7 +161,7 @@ export default function Reports() {
       {/* Transactions Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Transaction Details</CardTitle>
+          <CardTitle className="text-base md:text-lg">Transaction Details</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -169,35 +169,42 @@ export default function Reports() {
           ) : transactions.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">No transactions found for the selected period</p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="border-b">
-                  <tr className="text-left">
-                    <th className="py-3 px-4 font-medium">Date & Time</th>
-                    <th className="py-3 px-4 font-medium">Cashier</th>
-                    <th className="py-3 px-4 font-medium">Items</th>
-                    <th className="py-3 px-4 font-medium text-right">Subtotal</th>
-                    <th className="py-3 px-4 font-medium text-right">Discount</th>
-                    <th className="py-3 px-4 font-medium text-right">Tax</th>
-                    <th className="py-3 px-4 font-medium text-right">Total</th>
-                    <th className="py-3 px-4 font-medium">Payment</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {transactions.map((transaction, index) => (
-                    <tr key={transaction.id} className="border-b hover:bg-zinc-50" data-testid={`transaction-row-${index}`}>
-                      <td className="py-3 px-4">{new Date(transaction.created_at).toLocaleString()}</td>
-                      <td className="py-3 px-4">{transaction.cashier_name}</td>
-                      <td className="py-3 px-4">{transaction.items.length}</td>
-                      <td className="py-3 px-4 text-right">${transaction.subtotal.toFixed(2)}</td>
-                      <td className="py-3 px-4 text-right text-destructive">-${transaction.discount.toFixed(2)}</td>
-                      <td className="py-3 px-4 text-right">${transaction.tax.toFixed(2)}</td>
-                      <td className="py-3 px-4 text-right font-bold">${transaction.total.toFixed(2)}</td>
-                      <td className="py-3 px-4 capitalize">{transaction.payment_method}</td>
+            <div className="overflow-x-auto -mx-4 md:mx-0">
+              <div className="inline-block min-w-full align-middle">
+                <table className="w-full text-xs md:text-sm">
+                  <thead className="border-b">
+                    <tr className="text-left">
+                      <th className="py-3 px-2 md:px-4 font-medium">Date & Time</th>
+                      <th className="py-3 px-2 md:px-4 font-medium hidden sm:table-cell">Cashier</th>
+                      <th className="py-3 px-2 md:px-4 font-medium">Items</th>
+                      <th className="py-3 px-2 md:px-4 font-medium text-right hidden md:table-cell">Subtotal</th>
+                      <th className="py-3 px-2 md:px-4 font-medium text-right hidden lg:table-cell">Discount</th>
+                      <th className="py-3 px-2 md:px-4 font-medium text-right hidden lg:table-cell">Tax</th>
+                      <th className="py-3 px-2 md:px-4 font-medium text-right">Total</th>
+                      <th className="py-3 px-2 md:px-4 font-medium hidden sm:table-cell">Payment</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {transactions.map((transaction, index) => (
+                      <tr key={transaction.id} className="border-b hover:bg-zinc-50" data-testid={`transaction-row-${index}`}>
+                        <td className="py-3 px-2 md:px-4 text-xs">
+                          {new Date(transaction.created_at).toLocaleDateString()}
+                          <span className="block text-muted-foreground">
+                            {new Date(transaction.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </span>
+                        </td>
+                        <td className="py-3 px-2 md:px-4 hidden sm:table-cell">{transaction.cashier_name}</td>
+                        <td className="py-3 px-2 md:px-4">{transaction.items.length}</td>
+                        <td className="py-3 px-2 md:px-4 text-right hidden md:table-cell">${transaction.subtotal.toFixed(2)}</td>
+                        <td className="py-3 px-2 md:px-4 text-right text-destructive hidden lg:table-cell">-${transaction.discount.toFixed(2)}</td>
+                        <td className="py-3 px-2 md:px-4 text-right hidden lg:table-cell">${transaction.tax.toFixed(2)}</td>
+                        <td className="py-3 px-2 md:px-4 text-right font-bold">${transaction.total.toFixed(2)}</td>
+                        <td className="py-3 px-2 md:px-4 capitalize hidden sm:table-cell">{transaction.payment_method}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </CardContent>
